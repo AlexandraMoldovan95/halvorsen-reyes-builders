@@ -9,3 +9,8 @@ reference-screenshots/
 
 # Raw unprocessed client photos (source material, not used by the site — images/projects/ has the optimized versions actually shipped)
 Group/
+
+# Local secrets (the Anthropic key lives only as a Supabase secret): never committed
+.env
+.env.*
+!.env.example
