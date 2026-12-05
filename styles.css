@@ -228,6 +228,19 @@ section { position: relative; }
 }
 .portfolio-bar a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .portfolio-bar a:focus-visible { outline: 2px solid var(--bg); outline-offset: 3px; }
+/* "Fictional company", next to the link: the site must never pass for a real builder. Hidden on
+   phones, where the bar has no room; the footer and the note under the form say it there. */
+.portfolio-bar-note {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--bg);
+  margin-left: 0.5rem;
+  white-space: nowrap;
+}
+[data-theme="dark"] .portfolio-bar-note { color: var(--ink); }
+@media (max-width: 600px) { .portfolio-bar-note { display: none; } }
 
 .site-header {
   position: sticky;
@@ -883,6 +896,13 @@ textarea.field { resize: vertical; min-height: 90px; font-family: var(--font-ui)
 }
 .form-status.success { color: var(--success); }
 .form-status.error { color: var(--accent); }
+/* Under "Send request": the company is fictional, so nobody should type in private details. */
+.form-note {
+  font-family: var(--font-ui);
+  font-size: 0.82rem;
+  color: var(--neutral-600);
+  margin: 0.75rem 0 0;
+}
 
 /* ===== Chatbot ===== */
 /* Bubble and panel start 6rem up: on free sites Netlify adds a "Powered by
@@ -969,6 +989,15 @@ textarea.field { resize: vertical; min-height: 90px; font-family: var(--font-ui)
   color: var(--neutral-600);
 }
 .footer-row { text-align: center; text-wrap: balance; }   /* on a phone the line wraps in two even halves, not "...DENVER," + "CO" */
+/* Under the copyright: who really made the site, in normal case so the sentence is easy to read. */
+.footer-credit {
+  margin: 0.5rem 0 0;
+  font-family: var(--font-ui);
+  font-size: 0.8rem;
+  text-transform: none;
+  letter-spacing: normal;
+}
+.footer-credit a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 
 /* "Back to top": a square button in the bottom-right corner, stacked above the chat bubble
    (which sits at bottom 6rem, right 1.25rem, 56px; and under both, Netlify's badge). Centred

@@ -37,7 +37,7 @@ function isBackendConfigured(cfg) {
 /* The chatbot's local fallback, used only when the real chat can't answer (the AI key is
    switched off between live demos, or the database is paused). Keyword-matched, not an LLM.
    Like the real assistant, it never gives a price: cost questions go to the quote form. */
-var CHAT_FALLBACK_NOTICE = "(The AI assistant is switched off between live demos to keep running costs at zero, so I'm answering from a short local script instead.) ";
+var CHAT_FALLBACK_NOTICE = "(The AI assistant is switched off between live demos, so this is a short scripted reply.) ";
 
 function localBotAnswer(msg) {
   var m = msg.toLowerCase();
@@ -48,9 +48,9 @@ function localBotAnswer(msg) {
   } else if (/price|cost|budget|quote|estimate|much/.test(m)) {
     return "Every project gets its own quote based on scope. The fastest way is the quote form on this page, or tell me a bit more about what you're planning.";
   } else if (/service|turnkey|renovat|addition|build/.test(m)) {
-    return "We do three things: turnkey homes, full renovations, and additions: from an empty lot to handing over the keys, or just the extra space you need.";
+    return "We do turnkey homes, full renovations, and additions, from an empty lot to handing over the keys.";
   } else if (/contact|phone|email|call|reach/.test(m)) {
-    return "Call (555) 010-2411 or email hello@hr-builders.example. Camila usually replies the same business day.";
+    return "Call (555) 010-2411 or email hello@hr-builders.example. Camila replies within one business day.";
   }
   return "I don't have a specific answer for that one. The quote form on this page is the fastest way to reach Camila directly, or call (555) 010-2411.";
 }

@@ -4,7 +4,9 @@
 # Content-Security-Policy: the browser runs only scripts from this site, cdnjs (GSAP) and jsdelivr
 # (supabase-js, admin page), loads styles/fonts/images only from this site, and talks only to this
 # site and the Supabase project (form + chat function). No inline scripts or style="" attributes.
+# X-Robots-Tag: the company is fictional (a portfolio project), so search engines don't list it.
 /*
+  X-Robots-Tag: noindex
   X-Content-Type-Options: nosniff
   X-Frame-Options: SAMEORIGIN
   Referrer-Policy: strict-origin-when-cross-origin
