@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy — Halvorsen &amp; Reyes Builders</title>
+<meta name="description" content="What this portfolio demo does with the data you send through its form and chatbot.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="images/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="images/favicon.png">
+<!-- Not deferred: the theme must be set before the page is drawn (see theme-init.js). -->
+<script src="logic.js"></script>
+<script src="theme-init.js"></script>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="portfolio-bar">
+  <div class="container">
+    <a href="https://alexandra-moldovan.netlify.app/#portfolio"><span aria-hidden="true">←</span> Alexandra Moldovan's portfolio</a>
+    <span class="portfolio-bar-note">· Fictional company</span>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="container">
+    <a href="index.html" class="logo">Halvorsen <span>&amp;</span> Reyes <span>Builders</span></a>
+  </div>
+</header>
+
+<main id="main" class="container privacy-page">
+  <a class="privacy-back" href="index.html"><span aria-hidden="true">←</span> Back to the site</a>
+  <h1 class="section-title">Privacy</h1>
+  <p>Halvorsen &amp; Reyes Builders is a fictional company. This site is a portfolio project by me,
+    Alexandra Moldovan, a private person in Romania, and under the GDPR I am the controller for the
+    personal data described here.</p>
+
+  <h2>The quote form</h2>
+  <p>If you send a request, the site stores what you type: name, email, phone, project type, budget
+    and message. Only I can read it, through a private admin page. I keep it only to show and test a
+    working form, which is my legitimate interest (GDPR Article 6(1)(f)); the form asks you not to enter
+    private details. Sending a request is your choice; the rest of the site works without it. Requests
+    are deleted automatically 90 days after they are sent, by a cleanup that
+    runs every day.</p>
+
+  <h2>Limits against abuse</h2>
+  <p>To stop spam, the form counts the requests sent from one email address in a day, and the chatbot
+    counts messages per visitor using a scrambled fingerprint of your IP address, never the address
+    itself. The fingerprints are deleted automatically once they are 2 days old, by the same daily
+    cleanup. This is my legitimate interest too: keeping the
+    site and its costs safe from abuse.</p>
+
+  <h2>The chatbot</h2>
+  <p>The message you type goes to a small program on Supabase, which passes it to Anthropic to write
+    the answer when the AI is switched on. I don't save your messages. Anthropic is an American
+    company; transfers to it are covered by the standard contractual clauses approved by the European
+    Commission, in <a href="https://www.anthropic.com/legal/data-processing-addendum">Anthropic's data
+    processing agreement</a>. Between live demos the AI is off: the answer comes from a short script,
+    and Anthropic receives nothing.</p>
+
+  <h2>Where the data is</h2>
+  <p>Supabase stores the requests and the fingerprints in Ireland, in the EU (its eu-west-1 region).
+    Supabase is not an EU company, so any access to them from outside the EU is covered by the standard
+    contractual clauses approved by the European Commission, in
+    <a href="https://supabase.com/legal/dpa">Supabase's data processing agreement</a>.</p>
+
+  <h2>In your browser</h2>
+  <p>If you switch between the light and the dark theme, your browser remembers the choice, on your
+    device only. Clearing this site's data in your browser removes it.</p>
+
+  <h2>Hosting</h2>
+  <p>The site is hosted by Netlify, in the United States, which receives the technical details of each
+    visit: your IP address, your browser and the page asked for. Netlify handles them for me, only to
+    deliver the pages and keep the site safe from abuse, which is my legitimate interest (GDPR Article
+    6(1)(f)), and keeps them only as long as it needs them for that, as
+    <a href="https://www.netlify.com/privacy/">its privacy policy</a> explains. Netlify takes part in the
+    EU–US Data Privacy Framework, which the European Commission recognises as protecting personal data
+    to the standard of EU law.</p>
+  <p>The site sets no cookies and has no analytics, and its fonts and code load from this site. Nothing
+    here makes automated decisions about you.</p>
+
+  <h2>Your rights</h2>
+  <p>You can ask me what personal data I have about you, and ask me to correct it, delete it (a request
+    you sent, for example), limit its use, or send you a copy; you can also object to its use. Write to
+    me through the contact on <a href="https://alexandra-moldovan.netlify.app/">my portfolio</a>. You can
+    also complain to a data protection authority: in Romania, the
+    <a href="https://www.dataprotection.ro/">ANSPDCP</a>, or the one in the country where you live.</p>
+  <p class="privacy-date">Last updated: 5 December 2026.</p>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-row">
+    <span>© 2026 Halvorsen &amp; Reyes Builders · Denver, CO</span>
+    <p class="footer-credit">A fictional company: a portfolio project by Alexandra Moldovan.</p>
+  </div>
+</footer>
+</body>
+</html>

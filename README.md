@@ -33,6 +33,9 @@ admin.html, admin.js     admin panel (Erik & Camila) — login + request list, o
 supabase/schema.sql       leads table + RLS, admins table + RLS for the admin panel
 supabase/functions/chat/  Edge Function for the chatbot (with a message limit)
 supabase/rate_limits.sql  usage limits: chatbot 20/hour/visitor + 300/day, form 30/hour + 3/day/email
+supabase/retention.sql    daily cleanup (Supabase Cron): requests after 90 days, chatbot fingerprints after 2 days
+privacy.html              the privacy page (what is stored, where, for how long, your rights)
+vendor/                   GSAP and supabase-js, self-hosted (same files as on the CDNs)
 SUPABASE_SETUP.md         manual setup steps (one time)
 deploy/                   a copy with ONLY the site's files, for Netlify: `netlify deploy --prod --dir deploy` (keep index.html, styles.css, logic.js, theme-init.js, script.js, config.js identical to the root ones)
 CLAUDE.md, DESIGN.md      context and design decisions for Claude Code
@@ -80,7 +83,7 @@ Draft checked: https://6ab52dcb5fd9a02f6634399b--halvorsen-reyes-builders-655f70
 1. **Carousel photos** — before, opening the page downloaded the photos for all 5 projects (22 images, ~559 KB) and competed with the hero photo. Now only project 1 (7 images, ~245 KB); the rest load on navigation. LCP: 5.5s → 4.3s.
 2. **Locally hosted fonts** — Google Fonts pulled in 8 files (~296 KB) from 2 extra domains. Now 7 files (~145 KB), generated from the official sources with only the weights actually used. FCP: 3.8s → 2.0s, LCP: 4.3s → 2.5s.
 3. **No layout shift on font load** — the hero title's width was in `ch` (a unit that depends on the current font), so it jumped from 3 lines to 2 when Playfair loaded (CLS 0.32 on desktop). Widths are now in `em`, and the fallback fonts have adjusted metrics (`size-adjust`). Desktop CLS: 0.32 → 0.002.
-4. Scripts with `defer`, `preconnect` to cdnjs. The exception, added later with the dark theme: `logic.js` (pure functions, ~4 KB) and `theme-init.js` (a few lines) load in `<head>`, so the theme is set before the first paint instead of flashing.
+4. Scripts with `defer`; GSAP is self-hosted in `vendor/` (since December 2026; it used to come from cdnjs), so nothing loads from other websites. The exception, added later with the dark theme: `logic.js` (pure functions, ~4 KB) and `theme-init.js` (a few lines) load in `<head>`, so the theme is set before the first paint instead of flashing.
 5. Two visual bugs found along the way: the team photo and the portfolio thumbnails came out stretched/tall on narrow screens (the HTML `height` attribute was overriding `aspect-ratio`) — fixed with `height: auto`.
 
 ## Usage limits (added after submission)

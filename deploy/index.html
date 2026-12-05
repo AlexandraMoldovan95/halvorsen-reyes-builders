@@ -24,7 +24,6 @@
 <meta name="twitter:image:alt" content="Halvorsen &amp; Reyes Builders — Turnkey homes, renovations, additions. Request a quote online.">
 <link rel="icon" href="images/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" href="images/favicon.png">
-<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
 <!-- Not deferred: the theme must be set before the page is drawn (see theme-init.js). -->
 <script src="logic.js"></script>
 <script src="theme-init.js"></script>
@@ -325,7 +324,7 @@
 <footer class="site-footer">
   <div class="container footer-row">
     <span>© <span id="year"></span> Halvorsen &amp; Reyes Builders · Denver, CO</span>
-    <p class="footer-credit">A fictional company: a portfolio project by Alexandra Moldovan, built with Claude Cowork and Claude Code. <a href="https://alexandra-moldovan.netlify.app/projects/halvorsen-reyes-builders.html">Case study</a></p>
+    <p class="footer-credit">A fictional company: a portfolio project by Alexandra Moldovan, built with Claude Cowork and Claude Code. <a href="https://alexandra-moldovan.netlify.app/projects/halvorsen-reyes-builders.html">Case study</a> · <a href="privacy.html">Privacy</a></p>
   </div>
 </footer>
 
@@ -412,7 +411,7 @@
         </div>
       </div>
       <button type="submit" class="btn btn-primary btn-full btn-submit" id="leadSubmit">Send request</button>
-      <p class="form-note">This is a demo for a fictional company. Requests are saved for testing only, so please don't enter private details.</p>
+      <p class="form-note">This is a demo for a fictional company. Requests are saved for testing only, so please don't enter private details. <a href="privacy.html">Privacy</a></p>
       <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
     </form>
   </div>
@@ -443,10 +442,11 @@
   </form>
 </div>
 
-<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"
+<!-- GSAP 3.12.5, self-hosted in vendor/ (same files as on cdnjs; the integrity hashes check that). -->
+<script defer src="vendor/gsap.min.js"
   integrity="sha512-7eHRwcbYkK4d9g/6tD/mhkf++eoTHwpNM9woBxtPUBWm67zeAfFC+HrdoE2GanKeocly/VxeLvIqwvCdk7qScg=="
   crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"
+<script defer src="vendor/ScrollTrigger.min.js"
   integrity="sha512-onMTRKJBKz8M1TnqqDuGBlowlH0ohFzMXYRNebz+yOcc5TQr/zAKsthzhuv0hiyUKEiQEQXEynnXCvNTOk50dg=="
   crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script defer src="config.js"></script>

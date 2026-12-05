@@ -903,6 +903,7 @@ textarea.field { resize: vertical; min-height: 90px; font-family: var(--font-ui)
   color: var(--neutral-600);
   margin: 0.75rem 0 0;
 }
+.form-note a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 
 /* ===== Chatbot ===== */
 /* Bubble and panel start 6rem up: on free sites Netlify adds a "Powered by
@@ -998,6 +999,22 @@ textarea.field { resize: vertical; min-height: 90px; font-family: var(--font-ui)
   letter-spacing: normal;
 }
 .footer-credit a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+
+/* Privacy page (privacy.html): one column of text in the site's type. */
+.privacy-page { max-width: 46rem; padding-top: 2.5rem; padding-bottom: 3rem; }
+.privacy-back {
+  display: inline-block;
+  margin-bottom: 1.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--neutral-600);
+}
+.privacy-page h2 { font-size: 1.35rem; font-weight: 700; margin: 2rem 0 0.5rem; }
+.privacy-page p { font-family: var(--font-body); line-height: 1.7; }
+.privacy-page p a { text-decoration: underline; text-underline-offset: 3px; }
+.privacy-date { font-family: var(--font-ui); font-size: 0.82rem; color: var(--neutral-600); margin-top: 2rem; }
 
 /* "Back to top": a square button in the bottom-right corner, stacked above the chat bubble
    (which sits at bottom 6rem, right 1.25rem, 56px; and under both, Netlify's badge). Centred
