@@ -998,7 +998,7 @@ textarea.field { resize: vertical; min-height: 90px; font-family: var(--font-ui)
   text-transform: none;
   letter-spacing: normal;
 }
-.footer-credit a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.site-footer a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 
 /* Privacy page (privacy.html): one column of text in the site's type. */
 .privacy-page { max-width: 46rem; padding-top: 2.5rem; padding-bottom: 3rem; }
