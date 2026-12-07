@@ -40,6 +40,8 @@ supabase link --project-ref <project-ref-from-the-URL>
 supabase functions deploy chat
 ```
 
+**After every deploy of `chat`:** send one message from the site, then open the function's **Logs**. A line `[chat] visitor address from: …` says which header the per-visitor limit used (it holds header names only, never an address). `cf-connecting-ip` or `x-real-ip` is what we want. If it says `x-forwarded-for, right end` or `none`, all visitors may share one limit: then check which headers the platform sends before relying on the per-visitor limit.
+
 ## 5. Set the Anthropic key as a secret (NEVER in code)
 
 1. **Project Settings** → **Edge Functions** → **Secrets** (or **Manage secrets**).

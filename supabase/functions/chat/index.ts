@@ -79,10 +79,32 @@ const LIMIT_REPLY =
   "We've gotten a lot of messages in a short time, so chat is paused for the moment. " +
   "To talk about your project, use the \"Request a quote\" form or email us at hello@hr-builders.example.";
 
+// The visitor's address, for the per-visitor limit (security review, 6 Dec 2026). The left end of
+// X-Forwarded-For is whatever the browser, or a script, sent: a new fake value on every message
+// dodged the limit. cf-connecting-ip and x-real-ip are set by the proxies in front of the function.
+// If neither is there, the right end of X-Forwarded-For (added by the last proxy): at worst
+// several visitors share one limit, which is stricter, never looser.
+// Supabase's docs don't say which header it sets: after the first deploy, send one message and
+// read the "[chat] visitor address from" line in the function's logs (it holds no address).
+let addressLogged = false;
+function clientAddress(req: Request): { ip: string; from: string } {
+  for (const name of ["cf-connecting-ip", "x-real-ip"]) {
+    const value = (req.headers.get(name) || "").trim();
+    if (value) return { ip: value, from: name };
+  }
+  const chain = (req.headers.get("x-forwarded-for") || "").split(",").map((s) => s.trim()).filter(Boolean);
+  if (chain.length) return { ip: chain[chain.length - 1], from: "x-forwarded-for, right end" };
+  return { ip: "unknown", from: "none" };
+}
+
 // We don't keep the visitor's IP, only a fingerprint (SHA-256 hash) of it.
 async function visitorId(req: Request): Promise<string> {
-  const ip = (req.headers.get("x-forwarded-for") || "").split(",")[0].trim()
-    || req.headers.get("x-real-ip") || "unknown";
+  const { ip, from } = clientAddress(req);
+  if (!addressLogged) {
+    addressLogged = true;   // once per start of the function, and only header names, never an address
+    const present = ["cf-connecting-ip", "x-real-ip", "x-forwarded-for"].filter((h) => req.headers.has(h));
+    console.log(`[chat] visitor address from: ${from} | headers present: ${present.join(", ") || "none"}`);
+  }
   const bytes = await crypto.subtle.digest("SHA-256", new TextEncoder().encode("hr-chat:" + ip));
   return [...new Uint8Array(bytes)].slice(0, 16).map((b) => b.toString(16).padStart(2, "0")).join("");
 }

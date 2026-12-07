@@ -29,6 +29,13 @@ function buildLeadPayload(data) {
   };
 }
 
+/* The trap field (security review, 6 Dec 2026): "website" is hidden from people, off screen, skipped
+   by Tab and by screen readers, so only a bot that fills in every field fills it in. Then the page says
+   "sent" and sends nothing, so the bot can't tell. buildLeadPayload never sends it either way. */
+function isLikelyBot(data) {
+  return !!(data && typeof data.website === "string" && data.website.trim() !== "");
+}
+
 /* Whether config.js holds real Supabase values, not the TODO placeholders of a fresh copy. */
 function isBackendConfigured(cfg) {
   return !!(cfg && cfg.SUPABASE_URL && cfg.SUPABASE_URL.indexOf("TODO") === -1);
@@ -80,7 +87,7 @@ function shouldShowToTop(scrollY, viewportHeight, pageHeight) {
    doesn't, so this is skipped and everything above stays a plain global for script.js. */
 if (typeof module !== "undefined" && module.exports) {
   module.exports = { validateLeadForm: validateLeadForm, buildLeadPayload: buildLeadPayload,
-                     isBackendConfigured: isBackendConfigured, CHAT_FALLBACK_NOTICE: CHAT_FALLBACK_NOTICE,
+                     isLikelyBot: isLikelyBot, isBackendConfigured: isBackendConfigured, CHAT_FALLBACK_NOTICE: CHAT_FALLBACK_NOTICE,
                      localBotAnswer: localBotAnswer, stepPhoto: stepPhoto, pickTheme: pickTheme,
                      shouldShowToTop: shouldShowToTop };
 }

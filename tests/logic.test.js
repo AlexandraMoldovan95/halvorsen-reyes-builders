@@ -57,6 +57,15 @@ test("only the six columns are sent, whatever else the form data holds", () => {
   assert.deepEqual(Object.keys(sent).sort(), ["buget_estimat", "email", "mesaj", "nume", "telefon", "tip_proiect"]);
 });
 
+test("the hidden trap field: filled in means a bot, and it is never sent", () => {
+  assert.equal(L.isLikelyBot(GOOD), false, "a person never sees it, so it stays missing");
+  assert.equal(L.isLikelyBot({ ...GOOD, website: "" }), false, "empty, as the browser sends it");
+  assert.equal(L.isLikelyBot({ ...GOOD, website: "   " }), false, "only spaces");
+  assert.equal(L.isLikelyBot({ ...GOOD, website: "http://spam.example" }), true);
+  assert.equal(L.isLikelyBot(null), false);
+  assert.equal("website" in L.buildLeadPayload({ ...GOOD, website: "http://spam.example" }), false);
+});
+
 // ---------- config ----------
 
 test("a fresh copy with the TODO placeholders counts as not connected", () => {

@@ -156,6 +156,11 @@ section { position: relative; }
   position: absolute; width: 1px; height: 1px; overflow: hidden;
   clip: rect(0 0 0 0); white-space: nowrap;
 }
+/* The quote form's bot trap: off screen rather than display:none, which some bots skip. */
+.hp-field {
+  position: absolute; left: -10000px; top: auto;
+  width: 1px; height: 1px; overflow: hidden;
+}
 /* Skip link: hidden until it receives keyboard focus, then visible. */
 .skip-link:focus {
   position: fixed; top: 0.5rem; left: 0.5rem;

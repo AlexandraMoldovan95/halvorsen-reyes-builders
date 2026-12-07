@@ -48,7 +48,7 @@ docs/screenshot.jpg       the picture at the top of this README (not part of the
 node --test "tests/*.test.js"
 ```
 
-21 unit tests for `logic.js`: the quote form's checks (all five required fields, phone numbers with spaces or brackets, what counts as an email, spaces not counting toward the minimum length), the row sent to Supabase (trimmed, an unchosen budget sent as null, only the six table columns whatever else the form holds), the check for an unconfigured `config.js`, the chatbot's local fallback (cost questions never get a price, only the way to a quote), the photo viewer's next/previous step (wrapping around), the theme choice (a saved choice wins over the system setting), and when "Back to top" shows (only on a page at least two screens tall, after half a screen of scrolling). Plain Node, nothing to install, no Supabase; they run in CI on every push. The server side (RLS on `leads`, the `chat` function and its limits) was checked on the live project, see the acceptance test below.
+22 unit tests for `logic.js`: the quote form's checks (all five required fields, phone numbers with spaces or brackets, what counts as an email, spaces not counting toward the minimum length), the row sent to Supabase (trimmed, an unchosen budget sent as null, only the six table columns whatever else the form holds), the hidden spam trap (filled in means a bot, and it's never sent), the check for an unconfigured `config.js`, the chatbot's local fallback (cost questions never get a price, only the way to a quote), the photo viewer's next/previous step (wrapping around), the theme choice (a saved choice wins over the system setting), and when "Back to top" shows (only on a page at least two screens tall, after half a screen of scrolling). Plain Node, nothing to install, no Supabase; they run in CI on every push. The server side (RLS on `leads`, the `chat` function and its limits) was checked on the live project, see the acceptance test below.
 
 ## Quick setup
 
@@ -102,6 +102,11 @@ Added on 2026-09-24, after the assignment was submitted. The `chat` function and
 - **Verification:** the SQL was tested on local Postgres (run twice — the hourly/daily/per-email limits, the `anon` key can't call the function and can't read the table). Live: the first message showed up in `chat_usage`, and with `CHAT_LIMIT_PER_HOUR=2` the chatbot replied with the pause message at the limit; the secret was deleted after the test.
 - Setup steps: `SUPABASE_SETUP.md`, step 10.
 
+**Hardened on 7 Dec 2026, after a security review:**
+
+- **A trap field for spam bots.** The form has a "website" field that people never see: it's off screen, skipped by Tab and hidden from screen readers. A bot that fills in every field fills it in too; the page then says "sent" and sends nothing (`isLikelyBot` in `logic.js`, with a test). Checked in a browser with Supabase intercepted: a person's request goes out without the field, a bot's doesn't go out at all. It doesn't stop a script written against this site, which can still fill the 30-per-hour total; a CAPTCHA would, but it would add a third-party service that sees every visitor.
+- **The chatbot's per-visitor limit can't be dodged with a fake header any more.** It used to take the left end of `X-Forwarded-For`, which the caller writes, so a new made-up value on every message got a fresh allowance. It now uses `cf-connecting-ip`, then `x-real-ip` (set by the proxies in front of the function), then the right end of `X-Forwarded-For`. Checked by running the real function locally against a fake Supabase: a fake left end no longer changes the visitor, and the old code fails the same check. Supabase doesn't document which header it sets, so the function logs once which one it used (header names only, no address); this version is deployed when the chatbot is switched on again.
+
 ## Known limits of the chatbot
 
 What the design above does not guarantee, stated so nobody has to discover it:
@@ -109,7 +114,7 @@ What the design above does not guarantee, stated so nobody has to discover it:
 - **One question, one answer.** The function sends only the current message to the model (`messages: [{ role: "user", ... }]`), with no conversation history. It's simpler and cheaper, but a follow-up like "and the second one?" loses the context.
 - **Prompt injection is only guarded by the system prompt.** It tells the model to talk only about the company and to decline everything else. A determined visitor can still try to push it off-topic. What limits the damage: the reply is shown as plain text (`textContent` in `script.js`), so it can't inject HTML into the page, and the function can only return text: it has no access to the database or to anything else.
 - **CORS is not access control.** `ALLOWED_ORIGINS` (set on the live function to the site's own address) only stops *other websites' browser code* from calling the chat. A script outside a browser can still call it with the public key from `config.js`; that's what the usage limits are for.
-- **The per-visitor limit follows the IP.** A visitor who changes IP (VPN, mobile data) gets a new 20-per-hour allowance. The 300-per-day total still caps all visitors together, and with `max_tokens: 400` per reply that total is the ceiling on daily cost.
+- **The per-visitor limit follows the IP.** A visitor who changes IP (VPN, mobile data) gets a new 20-per-hour allowance (a made-up header no longer does, see above). The 300-per-day total still caps all visitors together, and with `max_tokens: 400` per reply that total is the ceiling on daily cost.
 
 ## Deviations from the brief (documented)
 

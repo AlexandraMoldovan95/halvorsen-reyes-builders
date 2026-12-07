@@ -377,6 +377,15 @@
 
       var fd = new FormData(leadForm);
       var data = Object.fromEntries(fd.entries());
+
+      // The hidden trap field is filled in: a bot. Same "sent" message as for a person, nothing sent.
+      if (isLikelyBot(data)) {
+        leadForm.reset();
+        formStatus.textContent = "Your request has been sent. Camila will get back to you within one business day.";
+        formStatus.classList.add("success");
+        return;
+      }
+
       var errors = validateLeadForm(data);
 
       if (Object.keys(errors).length > 0) {
