@@ -40,7 +40,7 @@ supabase link --project-ref <project-ref-from-the-URL>
 supabase functions deploy chat
 ```
 
-**After every deploy of `chat`:** send one message from the site, then open the function's **Logs**. A line `[chat] visitor address from: …` says which header the per-visitor limit used (it holds header names only, never an address). `cf-connecting-ip` or `x-real-ip` is what we want. If it says `x-forwarded-for, right end` or `none`, all visitors may share one limit: then check which headers the platform sends before relying on the per-visitor limit.
+**After every deploy of `chat`:** send one message from the site, then open the function's **Logs**. A line `[chat] visitor address from: …` says which header the per-visitor limit used and which headers arrived (names only, never an address). See step 10 for what to do with it.
 
 ## 5. Set the Anthropic key as a secret (NEVER in code)
 
@@ -116,3 +116,18 @@ The `chat` function and the form can be called by anyone who has the public key 
 **To change the limits without touching code:** add `CHAT_LIMIT_PER_HOUR` and/or `CHAT_LIMIT_PER_DAY` under **Edge Functions → Secrets**. For a quick test, set `CHAT_LIMIT_PER_HOUR=2`: the 3rd chat message should get the pause reply. **Delete the secret after testing.**
 
 **Changes nothing on the site itself** (no Netlify deploy needed): the pause message comes back as a normal chat reply.
+
+**Which address counts as "the same visitor"** (7 Dec 2026). By default the function uses the right end of `X-Forwarded-For`, the entry added by the last proxy in front of it. The left end is written by the caller, so it was easy to fake. If the platform's proxy sits in front of every visitor, they may all share one 20-per-hour allowance. That's stricter, never looser, and fine for a demo. A per-visitor limit needs a header the platform **overwrites**, so a caller can't fake it:
+
+1. After a deploy, the log line `[chat] visitor address from: … | headers present: …` lists the candidates, for example `cf-connecting-ip` or `x-real-ip`.
+2. Add the secret `CHAT_IP_HEADER=cf-connecting-ip` (or `x-real-ip`), so the function uses that header.
+3. From a terminal, send two messages that each claim a different made-up address in that header. Replace `<project-ref>` and `<anon-key>` with the values from `config.js`. Each one is a real, very cheap chat message:
+   ```bash
+   for ip in 192.0.2.1 192.0.2.2; do
+     curl -s https://<project-ref>.supabase.co/functions/v1/chat -H "apikey: <anon-key>" \
+       -H "Content-Type: application/json" -H "cf-connecting-ip: $ip" -d '{"message":"What are your hours?"}'
+   done
+   ```
+4. In **Table Editor → chat_usage**, look at the two newest rows:
+   - **Same fingerprint:** the platform replaced the made-up values with the real address, so the header can be trusted. Keep the secret.
+   - **Two different fingerprints:** the header arrived exactly as sent, so anyone could fake it. **Delete the secret** to go back to the default.

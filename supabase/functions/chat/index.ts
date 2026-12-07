@@ -81,16 +81,17 @@ const LIMIT_REPLY =
 
 // The visitor's address, for the per-visitor limit (security review, 6 Dec 2026). The left end of
 // X-Forwarded-For is whatever the browser, or a script, sent: a new fake value on every message
-// dodged the limit. cf-connecting-ip and x-real-ip are set by the proxies in front of the function.
-// If neither is there, the right end of X-Forwarded-For (added by the last proxy): at worst
-// several visitors share one limit, which is stricter, never looser.
-// Supabase's docs don't say which header it sets: after the first deploy, send one message and
-// read the "[chat] visitor address from" line in the function's logs (it holds no address).
+// dodged the limit. By default the right end is used instead, the entry added by the last proxy
+// before the function: at worst several visitors share one limit, which is stricter, never looser.
+// A header like cf-connecting-ip or x-real-ip is used only once CHAT_IP_HEADER names it, after
+// checking that the platform overwrites it (SUPABASE_SETUP.md, end of step 10). Supabase's docs don't say
+// so, and a header the platform passes through could be faked by the caller.
+const IP_HEADER = (Deno.env.get("CHAT_IP_HEADER") || "").trim().toLowerCase();
 let addressLogged = false;
 function clientAddress(req: Request): { ip: string; from: string } {
-  for (const name of ["cf-connecting-ip", "x-real-ip"]) {
-    const value = (req.headers.get(name) || "").trim();
-    if (value) return { ip: value, from: name };
+  if (IP_HEADER === "cf-connecting-ip" || IP_HEADER === "x-real-ip") {
+    const value = (req.headers.get(IP_HEADER) || "").trim();
+    if (value) return { ip: value, from: IP_HEADER };
   }
   const chain = (req.headers.get("x-forwarded-for") || "").split(",").map((s) => s.trim()).filter(Boolean);
   if (chain.length) return { ip: chain[chain.length - 1], from: "x-forwarded-for, right end" };
