@@ -8,7 +8,7 @@ Public, one-page site for the fictional construction company Halvorsen & Reyes B
 
 > **AI chatbot status:** the Anthropic key is switched off between live demos to keep running costs at zero, so the chat answers from a short scripted fallback, labelled as such on the page. The quote form and the database are live.
 
-> The code in this folder is one step ahead of the live site (performance optimizations that couldn't be published to production yet) — see the [Performance (Lighthouse)](#performance-lighthouse) section.
+> The performance optimizations described in [Performance (Lighthouse)](#performance-lighthouse) are live since 9 December 2026.
 
 ## Stack
 
@@ -69,14 +69,14 @@ The brief's requirement: Performance ≥ 85, Accessibility ≥ 90. Measured with
 
 | Version | Mobile — Performance | Desktop — Performance | Accessibility | Best Practices |
 |---|---|---|---|---|
-| **Live** (link above) | 69 | 96 | 100 | 96 |
-| **Code in this folder** (checked on a Netlify draft deploy, 2 runs) | **93** | **100** | 100 | 100 |
+| **Before** (the live site in September) | 69 | 96 | 100 | 96 |
+| **After** (checked on a Netlify draft deploy, 2 runs; live since 9 December 2026) | **93** | **100** | 100 | 100 |
 
 Draft checked: https://6ab52dcb5fd9a02f6634399b--halvorsen-reyes-builders-655f70.netlify.app/ — same code as in the folder. SEO comes out at 63 on the draft only because Netlify automatically marks draft deploys with `noindex`; it's 100 on live. The draft serves only as proof for Lighthouse: the chatbot only replies on the live link (the `chat` function only accepts origins from `ALLOWED_ORIGINS`).
 
-**Why the optimized code isn't live yet:** on the Free plan, Netlify blocked production deploys after the monthly credits ran out (`netlify deploy --prod` → `Forbidden`; only "operational credits" remain, which keep the site online). Draft deploys don't consume credits, which is why the optimizations could be verified there. The code goes live on the first production deploy after the credit reset, with no further changes needed.
+**Why it went live later:** on the Free plan, Netlify blocked production deploys after the monthly credits ran out (`netlify deploy --prod` → `Forbidden`; only "operational credits" remain, which keep the site online). Draft deploys don't consume credits, which is why the optimizations could be verified there. They went live with the first production deploy after the credit reset, on 9 December 2026, with no further changes needed.
 
-**What changed versus live** (and how much it mattered, on mobile):
+**What changed** (and how much it mattered, on mobile):
 
 1. **Carousel photos** — before, opening the page downloaded the photos for all 5 projects (22 images, ~559 KB) and competed with the hero photo. Now only project 1 (7 images, ~245 KB); the rest load on navigation. LCP: 5.5s → 4.3s.
 2. **Locally hosted fonts** — Google Fonts pulled in 8 files (~296 KB) from 2 extra domains. Now 7 files (~145 KB), generated from the official sources with only the weights actually used. FCP: 3.8s → 2.0s, LCP: 4.3s → 2.5s.
